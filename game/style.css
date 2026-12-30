@@ -1,0 +1,72 @@
+/* Frostline — Curling Duel. Original styling, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0e2a3f; --ice: #dceef7; --accent: #1b6ca8; --red: #d93a3a; --yellow: #f2b705;
+}
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+  background: linear-gradient(160deg, #0a2233 0%, #123a54 55%, #1b567c 100%);
+  color: #eef7fc; min-height: 100vh; padding: 14px 10px 22px;
+}
+#app { max-width: 1020px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+h1 { font-size: clamp(20px, 3.4vw, 30px); letter-spacing: 3px; font-weight: 800; }
+h1 span { font-size: .52em; letter-spacing: 2px; color: #9fd0ec; font-weight: 600; text-transform: uppercase; }
+#scoreboard {
+  display: flex; align-items: center; gap: 16px; background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 7px 16px; font-size: 17px;
+}
+#scoreboard strong { font-size: 24px; min-width: 26px; text-align: center; }
+#endLabel { color: #9fd0ec; font-weight: 700; letter-spacing: 1px; font-size: 14px; text-transform: uppercase; }
+.team { display: flex; align-items: center; gap: 7px; }
+.dot { width: 16px; height: 16px; border-radius: 50%; display: inline-block; box-shadow: inset 0 -3px 5px rgba(0,0,0,.35), 0 1px 3px rgba(0,0,0,.4); }
+.dot.red { background: radial-gradient(circle at 35% 30%, #ff8a7a, var(--red) 65%); }
+.dot.yellow { background: radial-gradient(circle at 35% 30%, #ffe27a, var(--yellow) 65%); }
+.hammer { visibility: hidden; font-size: 17px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+.hammer.on { visibility: visible; }
+
+#stage { position: relative; border-radius: 16px; overflow: hidden; box-shadow: 0 18px 44px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.14); }
+canvas { display: block; width: 100%; height: auto; touch-action: none; cursor: crosshair; background: var(--ice); }
+#overlay {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(8, 30, 46, .55); backdrop-filter: blur(2px);
+}
+#overlay.hidden { display: none; }
+#overlayCard {
+  background: linear-gradient(170deg, #ffffff, #e3f1f9); color: var(--ink); text-align: center;
+  border-radius: 16px; padding: 28px 40px; max-width: 88%; box-shadow: 0 16px 40px rgba(0,0,0,.4);
+}
+#overlayCard h2 { font-size: 30px; margin-bottom: 8px; letter-spacing: 1px; }
+#overlayCard p { font-size: 16px; color: #33566e; margin-bottom: 18px; line-height: 1.5; }
+#overlayBtn {
+  font-size: 17px; font-weight: 700; padding: 11px 30px; border: 0; border-radius: 999px;
+  background: var(--accent); color: #fff; cursor: pointer; box-shadow: 0 5px 14px rgba(27,108,168,.45);
+}
+#overlayBtn:hover { background: #155a8c; }
+
+#controls { margin-top: 12px; }
+#turnBar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: 16px; margin-bottom: 9px; }
+#turnText { font-weight: 600; }
+#stonesLeft { color: #9fd0ec; letter-spacing: 2px; }
+#powerWrap { display: flex; align-items: center; gap: 10px; margin-bottom: 11px; }
+#powerLabel { font-size: 12px; font-weight: 800; letter-spacing: 2px; color: #9fd0ec; }
+#powerTrack { position: relative; flex: 1; height: 16px; border-radius: 999px; background: rgba(255,255,255,.13); overflow: hidden; }
+#powerFill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #37b6ff, #ffd23e 62%, #ff5a3c); transition: width .03s linear; }
+#powerSweet { position: absolute; top: 0; bottom: 0; left: 44%; width: 3px; background: rgba(255,255,255,.85); }
+#btnRow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+.btnGroup { display: flex; gap: 6px; align-items: center; }
+button, select {
+  font: inherit; font-size: 15px; padding: 9px 15px; border-radius: 999px; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.09); color: #eef7fc;
+}
+button:hover, select:hover { background: rgba(255,255,255,.18); }
+button.toggle.active { background: var(--accent); border-color: var(--accent); font-weight: 700; }
+#sweepBtn { font-weight: 800; letter-spacing: 1px; padding: 11px 22px; user-select: none; -webkit-user-select: none; touch-action: none; }
+#sweepBtn.sweeping { background: #ffd23e; color: #4a3400; border-color: #ffd23e; }
+select option { color: #123; }
+#keys { margin-top: 11px; font-size: 13px; line-height: 1.65; color: #a9cadd; text-align: center; }
+@media (max-width: 640px) {
+  #scoreboard { font-size: 15px; gap: 10px; padding: 6px 11px; }
+  #sweepBtn { order: 3; width: 100%; padding: 15px; font-size: 17px; }
+  #keys { display: none; }
+}

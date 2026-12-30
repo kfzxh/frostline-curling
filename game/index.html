@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Frostline — Curling Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header>
+    <h1>❄ FROSTLINE <span>Curling Duel</span></h1>
+    <div id="scoreboard" aria-live="polite">
+      <div class="team you"><span class="dot red"></span>You <strong id="scoreYou">0</strong><span class="hammer" id="hammerYou" title="Hammer (last stone)">🔨</span></div>
+      <div id="endLabel">End 1 / 4</div>
+      <div class="team cpu"><span class="hammer" id="hammerCpu" title="Hammer (last stone)">🔨</span><strong id="scoreCpu">0</strong> CPU<span class="dot yellow"></span></div>
+    </div>
+  </header>
+
+  <div id="stage">
+    <canvas id="game" width="1000" height="620"></canvas>
+    <div id="overlay" class="hidden">
+      <div id="overlayCard">
+        <h2 id="overlayTitle"></h2>
+        <p id="overlayText"></p>
+        <button id="overlayBtn">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <section id="controls">
+    <div id="turnBar">
+      <span id="turnText">Your turn — drag on the ice to aim, release to throw.</span>
+      <span id="stonesLeft"></span>
+    </div>
+    <div id="powerWrap"><div id="powerLabel">POWER</div><div id="powerTrack"><div id="powerFill"></div><div id="powerSweet"></div></div></div>
+    <div id="btnRow">
+      <div class="btnGroup" role="group" aria-label="Curl">
+        <button id="curlLeft" class="toggle">↩ Curl Left</button>
+        <button id="curlNone" class="toggle active">Straight</button>
+        <button id="curlRight" class="toggle">Curl Right ↪</button>
+      </div>
+      <button id="sweepBtn">🧹 HOLD TO SWEEP</button>
+      <div class="btnGroup">
+        <label for="difficulty">CPU</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="normal" selected>Normal</option>
+          <option value="hard">Hard</option>
+        </select>
+        <button id="restartBtn">↺ New Match</button>
+      </div>
+    </div>
+    <p id="keys">
+      Mouse / touch: drag to aim, release to throw · hold on ice while stone slides to sweep.<br>
+      Keyboard: ←/→ fine aim · ↑/↓ power · <b>A</b>/<b>D</b> curl · <b>Space</b> throw, hold Space to sweep · <b>R</b> restart
+    </p>
+  </section>
+</main>
+<script src="src/state.js"></script>
+<script src="src/match.js"></script>
+<script src="src/input.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/render.js"></script>
+<script src="src/hud.js"></script>
+<script src="src/shots.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
